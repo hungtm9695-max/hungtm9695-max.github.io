@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trương Mậu Hưng</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2d6a4f;
+      --accent: #52b788;
+      --light: #d8f3dc;
+      --dark: #1b4332;
+      --text: #2d3436;
+      --muted: #636e72;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: #f9fafb;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 100;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f0fdf4 100%);
+    }
+
+    .hero-inner {
+      max-width: 640px;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 3.5rem;
+      box-shadow: 0 8px 32px rgba(45, 106, 79, 0.25);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--light);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #b7e4c7;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(45,106,79,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--light);
+      transform: translateY(-1px);
+    }
+
+    /* ABOUT */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .about-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .about-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .card-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+
+    blockquote {
+      font-size: 1.4rem;
+      font-weight: 300;
+      font-style: italic;
+      color: #d8f3dc;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    blockquote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: #fff;
+      text-align: center;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      background: #f3f4f6;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--light);
+      color: var(--primary);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f3f4f6;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">TMH</div>
+    <ul class="nav-links">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#quote">Phương châm</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="avatar">👨‍⚕️</div>
+      <div class="badge">
+        <span>🏥</span> Bác sĩ
+      </div>
+      <h1>Trương Mậu Hưng</h1>
+      <p>Bác sĩ tận tâm với nghề, luôn mang nụ cười đến cho bệnh nhân.</p>
+      <div class="hero-cta">
+        <a href="#about" class="btn btn-primary">Tìm hiểu thêm</a>
+        <a href="#contact" class="btn btn-outline">Liên hệ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner fade-in">
+      <div class="section-label">Về tôi</div>
+      <div class="section-title">Xin chào, tôi là Mậu Hưng!</div>
+      <p style="color: var(--muted); font-size: 1.05rem;">
+        Tôi là một bác sĩ với niềm đam mê chăm sóc sức khỏe và mang lại nụ cười cho mọi người.
+        Ngoài công việc chuyên môn, tôi là người vui tính, thân thiện và luôn sẵn sàng lắng nghe.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="card-icon">🩺</div>
+          <div>
+            <div class="card-title">Chuyên nghiệp</div>
+            <div class="card-text">Bác sĩ tận tâm, luôn đặt sức khỏe bệnh nhân lên hàng đầu.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">😄</div>
+          <div>
+            <div class="card-title">Vui tính</div>
+            <div class="card-text">Luôn giữ tinh thần lạc quan, tạo không khí thoải mái cho mọi người xung quanh.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">💙</div>
+          <div>
+            <div class="card-title">Tận tâm</div>
+            <div class="card-text">Hết lòng vì bệnh nhân, không ngại khó khăn trong công việc.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="card-icon">🌱</div>
+          <div>
+            <div class="card-title">Không ngừng học hỏi</div>
+            <div class="card-text">Luôn cập nhật kiến thức y khoa mới để phục vụ bệnh nhân tốt hơn.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section" id="quote">
+    <div class="section-inner fade-in">
+      <blockquote>
+        Một nụ cười của bác sĩ đôi khi còn có giá trị hơn cả một đơn thuốc.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-inner fade-in">
+      <div class="section-label">Liên hệ</div>
+      <div class="section-title">Kết nối với tôi</div>
+      <p class="contact-desc">Bạn có thể liên hệ với tôi qua các kênh dưới đây.</p>
+      <div class="contact-links">
+        <a href="mailto:hungtm9695@gmail.com" class="contact-link">
+          ✉️ hungtm9695@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Trương Mậu Hưng. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(el => {
+        if (el.isIntersecting) el.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
